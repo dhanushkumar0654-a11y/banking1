@@ -1,0 +1,38 @@
+:root {
+    /* Colors - Dark Premium Theme */
+    --bg-main: #0f0f13;
+    --bg-sidebar: #18181f;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+    
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0b0;
+    
+    --accent-color: #7f5af0; /* Purple */
+    --accent-hover: #6641d6;
+    --success-color: #2cb67d;
+    --danger-color: #ef4565;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+
+    /* Fonts */
+    --font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    margin: 0;
+    overflow-x: hidden;
+}

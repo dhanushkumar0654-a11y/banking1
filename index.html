@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBank - Future Finance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Login View -->
+    <div id="login-view" class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <span class="logo-icon">NB</span>
+                <h2>NeoBank</h2>
+            </div>
+            <h3>Welcome Back</h3>
+            <p>Enter your credentials to access your account.</p>
+            <form onsubmit="app.handleLogin(event)">
+                <div class="input-group">
+                    <input type="text" placeholder="Username (demo)" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password (demo)" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">NB</span>
+                <h2>NeoBank</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-page="dashboard">
+                    <span class="icon">🏠</span> Dashboard
+                </li>
+                <li data-page="transactions">
+                    <span class="icon">💸</span> Transactions
+                </li>
+                <li data-page="cards">
+                    <span class="icon">💳</span> Cards
+                </li>
+                <li data-page="settings">
+                    <span class="icon">⚙️</span> Settings
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Dashboard</h1>
+                <div class="user-profile">
+                    <span class="user-name">Welcome, Demo User</span>
+                    <div class="avatar">U</div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard" class="page-view active">
+                <div class="dashboard-grid">
+                    <!-- Balance Card -->
+                    <div class="card balance-card">
+                        <h3>Total Balance</h3>
+                        <div class="amount">$12,450.00</div>
+                        <div class="card-details">
+                            <span>**** **** **** 4589</span>
+                            <span>VALID 12/28</span>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="card actions-card">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="btn-action" onclick="app.showTransferModal()">Send</button>
+                            <button class="btn-action">Request</button>
+                            <button class="btn-action">Top Up</button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="card transactions-card">
+                        <h3>Recent Activity</h3>
+                        <ul class="transaction-list" id="recent-transactions">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other views placeholders -->
+            <section id="transactions" class="page-view" style="display:none;">
+                <h2>All Transactions</h2>
+                <div class="card">
+                    <p>Transaction history coming soon...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="transfer-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="app.closeModal()">&times;</span>
+            <h2>Transfer Money</h2>
+            <form onsubmit="app.handleTransfer(event)">
+                <div class="input-group">
+                    <label>Recipient Name</label>
+                    <input type="text" id="transfer-to" required placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Amount</label>
+                    <input type="number" id="transfer-amount" required placeholder="0.00">
+                </div>
+                <button type="submit" class="btn-primary">Send Money</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
